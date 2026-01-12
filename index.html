@@ -6,195 +6,263 @@
     <title>EPI Service Dashboard - ระบบงานวัคซีน</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { font-family: 'Prompt', sans-serif; }
-        .medical-gradient {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        
+        /* พื้นหลังแบบไล่สีสดใส */
+        .bg-bright {
+            background: linear-gradient(120deg, #f0fdf4 0%, #e0f2fe 50%, #f3e8ff 100%);
+            background-attachment: fixed;
         }
-        .btn-medical {
+
+        .btn-hover-effect {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .btn-medical:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+        .btn-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Glassmorphism for Modal */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
         }
     </style>
 </head>
-<body class="bg-slate-50 min-h-screen">
+<body class="bg-bright min-h-screen text-slate-800">
 
-    <div id="mainDashboard" class="container mx-auto px-4 py-8">
-        <header class="text-center mb-10">
-            <div class="inline-block p-3 bg-emerald-100 rounded-full mb-4">
-                <i class="fas fa-baby text-emerald-600 text-4xl"></i>
+    <div id="mainDashboard" class="container mx-auto px-4 py-10 transition-all duration-500">
+        <header class="text-center mb-12">
+            <div class="inline-flex items-center justify-center p-4 bg-white rounded-full shadow-lg mb-4 animate-bounce-slow">
+                <i class="fas fa-baby text-emerald-500 text-5xl"></i>
             </div>
-            <h1 class="text-3xl font-bold text-slate-800">ระบบงานสร้างเสริมภูมิคุ้มกันเด็ก 0-5 ปี</h1>
-            <p class="text-slate-500 mt-2">ศูนย์บริการวัคซีน รพ.สหกรณ์</p>
+            <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500 drop-shadow-sm">
+                ระบบงานสร้างเสริมภูมิคุ้มกันเด็ก 0-5 ปี
+            </h1>
+            <p class="text-slate-500 mt-3 text-lg font-light">ศูนย์บริการวัคซีน รพ.สต.บ้านสหกรณ์</p>
         </header>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             
-            <a href="https://script.google.com/macros/s/AKfycbw7uZSwFjnRwetlBS_odvhVeN8VXssDe190Nkq6oy_2YBOOQHxGpOA_fr5-dc82IS-njw/exec" target="_blank" class="btn-medical bg-white p-6 rounded-2xl border-l-8 border-emerald-500 shadow-sm hover:shadow-md group">
-                <div class="flex items-center justify-between">
+            <a href="https://script.google.com/macros/s/AKfycbw7uZSwFjnRwetlBS_odvhVeN8VXssDe190Nkq6oy_2YBOOQHxGpOA_fr5-dc82IS-njw/exec" target="_blank" 
+               class="btn-hover-effect bg-white p-6 rounded-3xl border border-slate-100 shadow-lg group relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500"></div>
+                <div class="flex items-center justify-between z-10 relative">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-700 group-hover:text-emerald-600">ทำประวัติ</h3>
-                        <p class="text-sm text-slate-400">ลงทะเบียนเด็กใหม่เข้ารับบริการ</p>
+                        <h3 class="text-xl font-bold text-slate-700 group-hover:text-emerald-600 transition-colors">ห้องทำประวัติ</h3>
+                        <p class="text-sm text-slate-400 mt-1">ลงทะเบียนเด็กใหม่เข้ารับบริการ</p>
                     </div>
-                    <i class="fas fa-address-card text-3xl text-emerald-200 group-hover:text-emerald-500"></i>
+                    <div class="bg-emerald-50 p-3 rounded-2xl group-hover:bg-emerald-500 transition-colors duration-300">
+                        <i class="fas fa-address-card text-3xl text-emerald-500 group-hover:text-white transition-colors"></i>
+                    </div>
                 </div>
             </a>
 
-            <a href="https://script.google.com/macros/s/AKfycbz3b1nSto4FPZCCcieDkugA3SQ1HGRybwuuoZM_LUsaD2OoQ8V_RN7w_f3uqITPUG3V/exec" target="_blank" class="btn-medical bg-white p-6 rounded-2xl border-l-8 border-teal-500 shadow-sm hover:shadow-md group">
-                <div class="flex items-center justify-between">
+            <a href="https://script.google.com/macros/s/AKfycbz3b1nSto4FPZCCcieDkugA3SQ1HGRybwuuoZM_LUsaD2OoQ8V_RN7w_f3uqITPUG3V/exec" target="_blank" 
+               class="btn-hover-effect bg-white p-6 rounded-3xl border border-slate-100 shadow-lg group relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-teal-500"></div>
+                <div class="flex items-center justify-between z-10 relative">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-700 group-hover:text-teal-600">ฉีดวัคซีน</h3>
-                        <p class="text-sm text-slate-400">บันทึกข้อมูลการรับวัคซีน</p>
+                        <h3 class="text-xl font-bold text-slate-700 group-hover:text-teal-600 transition-colors">ห้องฉีดวัคซีน</h3>
+                        <p class="text-sm text-slate-400 mt-1">บันทึกข้อมูลการรับวัคซีน</p>
                     </div>
-                    <i class="fas fa-syringe text-3xl text-teal-200 group-hover:text-teal-500"></i>
+                    <div class="bg-teal-50 p-3 rounded-2xl group-hover:bg-teal-500 transition-colors duration-300">
+                        <i class="fas fa-syringe text-3xl text-teal-500 group-hover:text-white transition-colors"></i>
+                    </div>
                 </div>
             </a>
 
-            <a href="https://script.google.com/macros/s/AKfycbx0j4uydEAMHgqZimNiYBSXhuU3HuAqQYD3o6CXAsmi_ois3Q-thUPStZnNBD892hb8MQ/exec" target="_blank" class="btn-medical bg-white p-6 rounded-2xl border-l-8 border-cyan-500 shadow-sm hover:shadow-md group">
-                <div class="flex items-center justify-between">
+            <a href="https://script.google.com/macros/s/AKfycbx0j4uydEAMHgqZimNiYBSXhuU3HuAqQYD3o6CXAsmi_ois3Q-thUPStZnNBD892hb8MQ/exec" target="_blank" 
+               class="btn-hover-effect bg-white p-6 rounded-3xl border border-slate-100 shadow-lg group relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-cyan-500"></div>
+                <div class="flex items-center justify-between z-10 relative">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-700 group-hover:text-cyan-600">ติดตามงานฉีดวัคซีน</h3>
-                        <p class="text-sm text-slate-400">ตรวจสอบเด็กที่ค้างฉีดหรือนัดหมาย</p>
+                        <h3 class="text-xl font-bold text-slate-700 group-hover:text-cyan-600 transition-colors">ติดตามงานวัคซีน</h3>
+                        <p class="text-sm text-slate-400 mt-1">ตรวจสอบเด็กค้างฉีด/นัดหมาย</p>
                     </div>
-                    <i class="fas fa-chart-line text-3xl text-cyan-200 group-hover:text-cyan-500"></i>
+                    <div class="bg-cyan-50 p-3 rounded-2xl group-hover:bg-cyan-500 transition-colors duration-300">
+                        <i class="fas fa-chart-line text-3xl text-cyan-500 group-hover:text-white transition-colors"></i>
+                    </div>
                 </div>
             </a>
 
-            <a href="https://script.google.com/macros/s/AKfycbwKFAJrtnFqzM_yXWoo7WiJ3A2UpxAX_-fuBt8Nalnp7Ev_CikJiSw9rA_rnb086ENo/exec" target="_blank" class="btn-medical bg-white p-6 rounded-2xl border-l-8 border-blue-500 shadow-sm hover:shadow-md group">
-                <div class="flex items-center justify-between">
+            <a href="https://script.google.com/macros/s/AKfycbwKFAJrtnFqzM_yXWoo7WiJ3A2UpxAX_-fuBt8Nalnp7Ev_CikJiSw9rA_rnb086ENo/exec" target="_blank" 
+               class="btn-hover-effect bg-white p-6 rounded-3xl border border-slate-100 shadow-lg group relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-blue-500"></div>
+                <div class="flex items-center justify-between z-10 relative">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-700 group-hover:text-blue-600">เจ้าหน้าที่เรียกคิว</h3>
-                        <p class="text-sm text-slate-400">ระบบจัดการคิวหน้าห้องฉีด</p>
+                        <h3 class="text-xl font-bold text-slate-700 group-hover:text-blue-600 transition-colors">เจ้าหน้าที่เรียกคิว</h3>
+                        <p class="text-sm text-slate-400 mt-1">ระบบจัดการคิวหน้าห้องฉีด</p>
                     </div>
-                    <i class="fas fa-bullhorn text-3xl text-blue-200 group-hover:text-blue-500"></i>
+                    <div class="bg-blue-50 p-3 rounded-2xl group-hover:bg-blue-500 transition-colors duration-300">
+                        <i class="fas fa-bullhorn text-3xl text-blue-500 group-hover:text-white transition-colors"></i>
+                    </div>
                 </div>
             </a>
 
-            <a href="https://script.google.com/macros/s/AKfycbyI8qLA25SJQqExjr4mDMXQgyR42IZfgK7AQs-uocqb4wj8C1RMF3ZobP9Pcymza37u/exec" target="_blank" class="btn-medical bg-white p-6 rounded-2xl border-l-8 border-indigo-500 shadow-sm hover:shadow-md group">
-                <div class="flex items-center justify-between">
+            <a href="https://script.google.com/macros/s/AKfycbyI8qLA25SJQqExjr4mDMXQgyR42IZfgK7AQs-uocqb4wj8C1RMF3ZobP9Pcymza37u/exec" target="_blank" 
+               class="btn-hover-effect bg-white p-6 rounded-3xl border border-slate-100 shadow-lg group relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
+                <div class="flex items-center justify-between z-10 relative">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-700 group-hover:text-indigo-600">แสดงคิวและเสียงเรียกคิว</h3>
-                        <p class="text-sm text-slate-400">หน้าจอประกาศคิวสำหรับผู้รับบริการ</p>
+                        <h3 class="text-xl font-bold text-slate-700 group-hover:text-indigo-600 transition-colors">จอแสดงลำดับคิว</h3>
+                        <p class="text-sm text-slate-400 mt-1">สำหรับผู้รับบริการดูคิว</p>
                     </div>
-                    <i class="fas fa-tv text-3xl text-indigo-200 group-hover:text-indigo-500"></i>
+                    <div class="bg-indigo-50 p-3 rounded-2xl group-hover:bg-indigo-500 transition-colors duration-300">
+                        <i class="fas fa-desktop text-3xl text-indigo-500 group-hover:text-white transition-colors"></i>
+                    </div>
                 </div>
             </a>
 
-            <button onclick="openLogin()" class="btn-medical medical-gradient p-6 rounded-2xl text-white shadow-lg flex items-center justify-between">
-                <div>
-                    <h3 class="text-xl font-bold">EPI SECURITY SYSTEM</h3>
-                    <p class="text-emerald-100 text-sm">สำรองข้อมูล/จัดการระบบหลังบ้าน</p>
-                </div>
-                <i class="fas fa-shield-alt text-3xl text-white/40"></i>
-            </button>
+            <button onclick="openLogin()" class="btn-hover-effect bg-gradient-to-r from-orange-400 to-orange-500 p-6 rounded-3xl shadow-xl flex items-center justify-between text-black group border border-orange-300">
+    <div class="text-left">
+        <h3 class="text-xl font-bold text-black group-hover:text-slate-700 transition-colors">EPI BACKEND</h3>
+        <p class="text-slate-800 text-sm mt-1">เข้าสู่ระบบจัดการข้อมูลหลังบ้าน</p>
+    </div>
+    <div class="bg-black/10 p-3 rounded-2xl group-hover:bg-black/20 transition-all">
+        <i class="fas fa-shield-alt text-3xl text-black"></i>
+    </div>
+	</button>
         </div>
     </div>
 
-    <div id="loginSection" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden transform transition-all duration-500 scale-100">
-            <div class="bg-emerald-700 p-8 text-center relative">
-                <button onclick="closeLogin()" class="absolute top-4 right-4 text-white/50 hover:text-white">
-                    <i class="fas fa-times text-xl"></i>
+    <div id="loginSection" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-white rounded-[2rem] shadow-2xl w-full max-w-md overflow-hidden transform scale-100">
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-600 p-8 text-center relative">
+                <button onclick="closeLogin()" class="absolute top-4 right-4 text-white/70 hover:text-white transition-colors">
+                    <i class="fas fa-times text-2xl"></i>
                 </button>
-                <div class="mx-auto bg-white/20 w-20 h-20 rounded-2xl flex items-center justify-center mb-4 backdrop-blur-md rotate-3 shadow-lg">
+                <div class="mx-auto bg-white/20 w-20 h-20 rounded-2xl flex items-center justify-center mb-4 backdrop-blur-md shadow-inner">
                     <i class="fas fa-lock text-white text-3xl"></i>
                 </div>
-                <h2 class="text-2xl font-bold text-white tracking-tight">EPI SECURITY SYSTEM</h2>
-                <p class="text-emerald-100 text-sm mt-2 opacity-90">กรุณายืนยันตัวตนเพื่อเข้าสู่ระบบจัดการข้อมูล</p>
+                <h2 class="text-2xl font-bold text-white tracking-tight">ยืนยันตัวตน</h2>
+                <p class="text-emerald-100 text-sm mt-1">เข้าสู่ระบบจัดการข้อมูล EPI</p>
             </div>
 
-            <div class="p-8 lg:p-10">
-                <form id="loginForm" onsubmit="validateLogin(event)" class="space-y-6">
+            <div class="p-8">
+                <form id="loginForm" onsubmit="validateLogin(event)" class="space-y-5">
                     <div>
-                        <label class="block text-gray-700 text-sm font-semibold mb-2">ชื่อผู้ใช้ (Username)</label>
+                        <label class="block text-gray-700 text-sm font-semibold mb-2">ชื่อผู้ใช้</label>
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
                                 <i class="fas fa-user"></i>
                             </span>
-                            <input type="text" id="username" class="w-full pl-10 pr-4 py-3 border-2 border-gray-100 rounded-xl focus:outline-none focus:border-emerald-500 transition-all" placeholder="ระบุชื่อผู้ใช้" required>
+                            <input type="text" id="username" class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all bg-gray-50" placeholder="Username" required>
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-gray-700 text-sm font-semibold mb-2">รหัสผ่าน (Password)</label>
+                        <label class="block text-gray-700 text-sm font-semibold mb-2">รหัสผ่าน</label>
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
                                 <i class="fas fa-key"></i>
                             </span>
-                            <input type="password" id="password" class="w-full pl-10 pr-4 py-3 border-2 border-gray-100 rounded-xl focus:outline-none focus:border-emerald-500 transition-all" placeholder="••••••••" required>
+                            <input type="password" id="password" class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all bg-gray-50" placeholder="Password" required>
                         </div>
                     </div>
 
-                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl shadow-xl transition transform active:scale-95 duration-200">
-                        เข้าสู่ระบบรักษาความปลอดภัย
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-200 transition-all transform active:scale-95">
+                        เข้าสู่ระบบ
                     </button>
                 </form>
             </div>
         </div>
     </div>
 
-    <div id="menuSection" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-emerald-900/10 backdrop-blur-md">
-        <div class="bg-white/95 rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden p-8 border border-white/20 transform transition-all duration-700">
-            <div class="flex items-center justify-between mb-8 border-b pb-4">
+    <div id="menuSection" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-md overflow-y-auto">
+        <div class="glass-panel w-full max-w-2xl rounded-[2.5rem] p-6 md:p-8 shadow-2xl relative my-auto">
+            
+            <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-100">
                 <div>
-                    <h2 class="text-2xl font-bold text-emerald-900">แผงควบคุมระบบ EPI</h2>
-                    <p class="text-gray-500">ยินดีต้อนรับ: รพ.สหกรณ์</p>
+                    <h2 class="text-2xl font-bold text-slate-800">แผงควบคุมระบบ EPI</h2>
+                    <p class="text-slate-500 text-sm">สถานะ: <span class="text-emerald-600 font-semibold">Admin (รพ.สหกรณ์)</span></p>
                 </div>
-                <button onclick="location.reload()" class="bg-red-50 text-red-500 px-4 py-2 rounded-lg font-medium hover:bg-red-500 hover:text-white transition-colors">ออกจากระบบ</button>
+                <button onclick="location.reload()" class="flex items-center gap-2 bg-red-50 text-red-500 px-4 py-2 rounded-xl font-medium hover:bg-red-500 hover:text-white transition-all shadow-sm">
+                    <i class="fas fa-sign-out-alt"></i> ออกจากระบบ
+                </button>
             </div>
 
             <div class="grid grid-cols-1 gap-4">
+
                 <a href="https://script.google.com/macros/s/AKfycbwnJwdQNmxgWthYcU0QHRIuZZHgRuUxskMxHuMbbwcE51g68lgXWoAewkzkSbtmpkMh/exec" target="_blank" 
-                   class="group flex items-center p-4 bg-emerald-50 rounded-2xl border-2 border-emerald-100 hover:border-emerald-500 hover:bg-emerald-100 transition-all duration-300">
-                    <div class="bg-emerald-500 p-3 rounded-xl text-white mr-4 shadow-lg group-hover:scale-110 transition-transform">
-                        <i class="fas fa-database text-xl"></i>
+                   class="group flex items-center p-4 bg-emerald-50 rounded-2xl border border-emerald-100 hover:border-emerald-400 hover:shadow-md hover:shadow-emerald-100 transition-all duration-300">
+                    <div class="bg-gradient-to-br from-emerald-400 to-emerald-600 p-4 rounded-xl text-white mr-5 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-database text-2xl"></i>
                     </div>
                     <div>
-                        <h3 class="font-bold text-emerald-900 text-lg">สำรองข้อมูล ลบคิวรายวัน</h3>
-                        <p class="text-emerald-700/70 text-sm">จัดการฐานข้อมูลและเคลียร์คิวรับบริการ</p>
+                        <h3 class="font-bold text-emerald-900 text-lg">สำรองข้อมูล / ลบคิวรายวัน</h3>
+                        <p class="text-emerald-700/80 text-sm">จัดการฐานข้อมูลและเคลียร์คิวรับบริการ</p>
                     </div>
-                    <i class="fas fa-chevron-right ml-auto text-emerald-400 group-hover:translate-x-1 transition-transform"></i>
+                    <div class="ml-auto bg-white rounded-full p-2 text-emerald-400 group-hover:translate-x-1 transition-transform shadow-sm">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
                 </a>
 
                 <a href="https://script.google.com/macros/s/AKfycbzxoUXMrJwiNPwS7_Jp66nqBpFtmbkOjK99dd9VWZgFb55RM-lwFELqFH9sxe-bG8EV/exec" target="_blank"
-                   class="group flex items-center p-4 bg-blue-50 rounded-2xl border-2 border-blue-100 hover:border-blue-500 hover:bg-blue-100 transition-all duration-300">
-                    <div class="bg-blue-500 p-3 rounded-xl text-white mr-4 shadow-lg group-hover:scale-110 transition-transform">
-                        <i class="fas fa-file-medical text-xl"></i>
+                   class="group flex items-center p-4 bg-blue-50 rounded-2xl border border-blue-100 hover:border-blue-400 hover:shadow-md hover:shadow-blue-100 transition-all duration-300">
+                    <div class="bg-gradient-to-br from-blue-400 to-blue-600 p-4 rounded-xl text-white mr-5 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-file-medical text-2xl"></i>
                     </div>
                     <div>
                         <h3 class="font-bold text-blue-900 text-lg">ข้อมูลฉีดวัคซีนรายเดือน</h3>
-                        <p class="text-blue-700/70 text-sm">สรุปและตรวจสอบผลการให้วัคซีนประจำเดือน</p>
+                        <p class="text-blue-700/80 text-sm">สรุปและตรวจสอบผลการให้วัคซีนประจำเดือน</p>
                     </div>
-                    <i class="fas fa-chevron-right ml-auto text-blue-400 group-hover:translate-x-1 transition-transform"></i>
+                    <div class="ml-auto bg-white rounded-full p-2 text-blue-400 group-hover:translate-x-1 transition-transform shadow-sm">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
                 </a>
 
                 <a href="https://script.google.com/macros/s/AKfycbyEL5XTvtiJgiov-A9-pHoIZRKPRVwvPuz6hHN0WgyxaPpEC47wSqSjcO9FwtJ-QgEdRQ/exec" target="_blank"
-                   class="group flex items-center p-4 bg-purple-50 rounded-2xl border-2 border-purple-100 hover:border-purple-500 hover:bg-purple-100 transition-all duration-300">
-                    <div class="bg-purple-500 p-3 rounded-xl text-white mr-4 shadow-lg group-hover:scale-110 transition-transform">
-                        <i class="fas fa-calendar-check text-xl"></i>
+                   class="group flex items-center p-4 bg-purple-50 rounded-2xl border border-purple-100 hover:border-purple-400 hover:shadow-md hover:shadow-purple-100 transition-all duration-300">
+                    <div class="bg-gradient-to-br from-purple-400 to-purple-600 p-4 rounded-xl text-white mr-5 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-calendar-check text-2xl"></i>
                     </div>
                     <div>
                         <h3 class="font-bold text-purple-900 text-lg">ข้อมูลวันนัดฉีดวัคซีนรายเดือน</h3>
-                        <p class="text-purple-700/70 text-sm">จัดการตารางนัดหมายและวันรับบริการถัดไป</p>
+                        <p class="text-purple-700/80 text-sm">จัดการตารางนัดหมายและวันรับบริการถัดไป</p>
                     </div>
-                    <i class="fas fa-chevron-right ml-auto text-purple-400 group-hover:translate-x-1 transition-transform"></i>
-                </a>
+                    <div class="ml-auto bg-white rounded-full p-2 text-purple-400 group-hover:translate-x-1 transition-transform shadow-sm">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                 <a href="https://script.google.com/macros/s/AKfycbxRhK06YtxmNEamZUBaDlTw7cQ3Ulli9iheIjc1bN7jpNf3jnlDixUPDQWEz3vJLNjS/exec" target="_blank" 
+                   class="group flex items-center p-4 bg-orange-50 rounded-2xl border border-orange-100 hover:border-orange-400 hover:shadow-md hover:shadow-orange-100 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute right-0 top-0 opacity-10 transform translate-x-4 -translate-y-4">
+                        <i class="fas fa-carrot text-8xl text-orange-500"></i>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-400 to-orange-600 p-4 rounded-xl text-white mr-5 shadow-lg group-hover:scale-110 transition-transform z-10">
+                        <i class="fas fa-apple-whole text-2xl"></i>
+                    </div>
+                    <div class="z-10">
+                        <h3 class="font-bold text-orange-900 text-lg">ประเมินโภชนาการเด็ก 0-5 ปี</h3>
+                        <p class="text-orange-700/80 text-sm">สรุปประเมินโภชนาการเด็กวันฉีดวัคซีน</p>
+                    </div>
+                    <div class="ml-auto bg-white rounded-full p-2 text-orange-400 group-hover:translate-x-1 transition-transform z-10 shadow-sm">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+				</a>
+
             </div>
         </div>
     </div>
 
     <script>
         function openLogin() {
-            document.getElementById('loginSection').classList.remove('hidden');
+            const loginSection = document.getElementById('loginSection');
+            loginSection.classList.remove('hidden');
+            // Animation class handled by Tailwind transition
+            setTimeout(() => {
+                loginSection.classList.remove('opacity-0');
+            }, 10);
         }
 
         function closeLogin() {
-            document.getElementById('loginSection').classList.add('hidden');
+            const loginSection = document.getElementById('loginSection');
+            loginSection.classList.add('hidden');
         }
 
         function validateLogin(event) {
@@ -211,6 +279,7 @@
                     timer: 1500,
                     timerProgressBar: true,
                     showConfirmButton: false,
+                    confirmButtonColor: '#10b981',
                 }).then(() => {
                     showMenu();
                 });
@@ -219,15 +288,16 @@
                     icon: 'error',
                     title: 'การเข้าถึงถูกปฏิเสธ',
                     text: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง',
-                    confirmButtonColor: '#10b981',
-                    confirmButtonText: 'ตกลง'
+                    confirmButtonColor: '#ef4444',
+                    confirmButtonText: 'ลองใหม่อีกครั้ง'
                 });
             }
         }
 
         function showMenu() {
             document.getElementById('loginSection').classList.add('hidden');
-            document.getElementById('mainDashboard').classList.add('blur-sm');
+            const mainDash = document.getElementById('mainDashboard');
+            mainDash.classList.add('blur-sm', 'scale-95', 'opacity-50'); // Effect on background
             
             const menuSec = document.getElementById('menuSection');
             menuSec.classList.remove('hidden');
